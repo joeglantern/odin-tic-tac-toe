@@ -53,6 +53,7 @@
     names.hidden = state !== "waiting";
     find("playing").hidden = state === "waiting";
     find("hint").textContent = "";
+    find("first").textContent = "";
     if (state === "waiting") return;
 
     const over = state !== "playing";
@@ -60,7 +61,7 @@
     statusPiece.toggleAttribute("hidden", !player);
     if (player) statusPiece.firstElementChild.setAttribute("href", `#${player.mark}`);
     statusText.textContent =
-      state === "draw" ? "Nobody got three in a row" : state === "won" ? `${player.name} wins` : `${player.name}’s turn`;
+      state === "draw" ? "Nobody got three in a row" : state === "won" ? `${player.name} wins` : `${player.name}${/s$/i.test(player.name) ? "’" : "’s"} turn`;
     find("again").textContent = over ? "Play again" : "Start again";
     find("again").classList.toggle("main-button", over);
   };
@@ -69,6 +70,10 @@
     const result = game.play(index);
     if (result === "placed") draw();
     else if (result === "taken") find("hint").textContent = "That square is taken.";
+    else if (game.read().state === "waiting") {
+      find("first").textContent = "Press Start to begin.";
+      names.querySelector("button").focus();
+    }
   }
 
   names.addEventListener("submit", (event) => {

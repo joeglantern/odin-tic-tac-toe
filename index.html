@@ -16,7 +16,7 @@
   <body>
     <svg class="pieces" aria-hidden="true">
       <symbol id="tops" viewBox="0 0 100 100"><path d="M50.0 2.0L56.6 6.0L64.1 4.1L69.3 9.9L77.0 10.3L80.3 17.4L87.5 20.1L88.5 27.7L94.7 32.5L93.4 40.1L97.9 46.4L94.4 53.3L96.8 60.7L91.4 66.3L91.6 74.0L84.8 77.7L82.6 85.2L75.1 86.8L70.8 93.2L63.1 92.5L57.2 97.5L50.0 94.5L42.8 97.5L36.9 92.5L29.2 93.2L24.9 86.8L17.4 85.2L15.2 77.7L8.4 74.0L8.6 66.3L3.2 60.7L5.6 53.3L2.1 46.4L6.6 40.1L5.3 32.5L11.5 27.8L12.5 20.1L19.7 17.4L23.0 10.3L30.7 9.9L35.9 4.1L43.4 6.0z" fill="#f2a51e" stroke="#23312f" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="50" r="31" fill="#ffffff" stroke="#23312f" stroke-width="3"/><circle cx="50" cy="50" r="17" fill="#f2a51e"/></symbol>
-      <symbol id="sticks" viewBox="0 0 100 100"><rect x="41" y="2" width="18" height="96" rx="9" fill="#e2b07a" stroke="#23312f" stroke-width="3" transform="rotate(-45 50 50)"/><rect x="41" y="2" width="18" height="96" rx="9" fill="#e2b07a" stroke="#23312f" stroke-width="3" transform="rotate(45 50 50)"/></symbol>
+      <symbol id="sticks" viewBox="10 10 80 80"><rect x="41" y="2" width="18" height="96" rx="9" fill="#e2b07a" stroke="#23312f" stroke-width="2.5" transform="rotate(-45 50 50)"/><rect x="41" y="2" width="18" height="96" rx="9" fill="#e2b07a" stroke="#23312f" stroke-width="2.5" transform="rotate(45 50 50)"/></symbol>
     </svg>
     <main>
       <div>
@@ -36,7 +36,10 @@
               <input id="sticks-name" type="text" maxlength="30" autocomplete="off" placeholder="Player’s name">
             </div>
           </div>
-          <div class="buttons"><button class="button main-button" type="submit">Start</button></div>
+          <div class="buttons">
+            <button class="button main-button" type="submit">Start</button>
+            <p class="first" id="first" role="status"></p>
+          </div>
         </form>
         <div id="playing" hidden>
           <p class="status" id="status"><svg aria-hidden="true"><use/></svg><span role="status"></span></p>
